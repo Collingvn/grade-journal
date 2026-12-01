@@ -13,3 +13,7 @@ header{margin-left:258px;padding:16px 40px;min-height:72px;height:auto;gap:18px;
 .sidebar-term-heading{font-size:12px;font-weight:700;letter-spacing:1.2px;color:#cbbbe6;padding:20px 14px 6px;text-transform:uppercase}
 .course-term-heading{font-size:14px;font-weight:700;letter-spacing:1px;color:#76588f;padding:22px 0 12px;text-transform:uppercase}
 @media(max-width:760px){.journal-sidebar #tabs{flex-direction:column;overflow:visible}.journal-sidebar #tabs button{flex:auto;max-width:none}.sidebar-term-heading{padding-top:14px}}
+
+/* Start navigation at the top after removing the sidebar masthead. */
+.journal-sidebar .sidebar-label{margin:4px 12px 18px}
+@media(max-width:760px){.journal-sidebar .sidebar-label{margin:0 0 12px}}
