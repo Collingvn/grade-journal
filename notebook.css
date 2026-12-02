@@ -61,3 +61,6 @@ header{margin-left:258px;padding:16px 40px;min-height:72px;height:auto;gap:18px;
 @media(max-width:380px){#editor:has(.grading-setup) #fields{grid-template-columns:1fr}#editor:has(.grading-setup) #fields>*{grid-column:1}#editor .semester-fields{gap:12px}}
 
 .professor-name{font-size:14px;color:#756681;margin:8px 0 0;overflow-wrap:anywhere}#editor:has(.grading-setup) #fields>label:has(input[name="professor"]){grid-column:1/-1}
+
+#journal-breadcrumb.selected-term{color:#5c3c86;font-weight:700;font-size:15px;border-left:3px solid #9674c0;padding-left:12px}
+.journal-sidebar #semester-tabs button[aria-pressed="true"]{background:#d9caf4;color:#2c2140;border-color:#d9caf4;font-weight:700;box-shadow:0 0 0 2px #b299d93b}
