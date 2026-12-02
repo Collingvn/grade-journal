@@ -27,3 +27,35 @@ header{margin-left:258px;padding:16px 40px;min-height:72px;height:auto;gap:18px;
 .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.auth-card .auth-actions button{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:0;padding:11px 13px;border:1px solid #d7c8e7;border-radius:10px;background:#f3edf8;color:#654786;font-size:14px;font-weight:600;box-shadow:none}.auth-card .auth-actions button.primary{background:#7855ac;color:white;border-color:#7855ac;box-shadow:0 3px 8px #65478620}.auth-card .auth-actions button:hover{background:#e9ddf3;transform:none}.auth-card .auth-actions button.primary:hover{background:#674595}.auth-card .auth-actions button:disabled{opacity:.6;cursor:wait}.auth-actions #reset{grid-column:1/-1}.auth-card #auth-error,.auth-card #signup-error{font-size:13px;line-height:1.6;margin:18px 0 0;min-height:20px}
 @media(max-width:540px){.auth-card{margin:24px 16px;padding:28px 24px 20px;max-width:none}.auth-card h1{font-size:32px}.auth-actions{grid-template-columns:1fr}.auth-actions #reset{grid-column:auto}}
 .auth-actions{grid-template-columns:1fr}.auth-actions #reset{grid-column:auto}
+
+/* Paper editor: same binding, palette and control geometry as sign-in. */
+#modal{padding:0;border:1px solid #d8c9e6;border-top:6px solid #7c5aaf;border-radius:16px;background:#fffdf7;width:520px;max-width:calc(100vw - 28px);max-height:90dvh;box-shadow:0 24px 90px #221b3c40;color:var(--ink)}
+#modal:has(.grading-setup){width:760px}#modal::backdrop{background:#211d365e;backdrop-filter:blur(5px)}
+#editor{position:relative;margin:0;padding:28px 30px 24px;border-left:7px solid #2b2542}
+#editor .close{position:absolute;right:18px;top:18px;float:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid #e2d8eb;border-radius:10px;background:#f4eef8;font-size:23px;color:#79628e;z-index:3}
+#editor .close:hover{background:#e9dcf4;color:#4c3468}
+#editor #fields>h3{padding:0 44px 20px 0;margin:0 0 6px;border-bottom:1px solid #e2d7ea;font:700 32px Georgia,serif;letter-spacing:-.8px}
+#editor:has(.grading-setup) #fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+#editor:has(.grading-setup) #fields>:is(h3,.semester-fields,.grading-setup,.class-delete-action),#editor:has(.grading-setup) #fields>label:first-of-type{grid-column:1/-1}
+#editor label{font-size:14px;font-weight:500;color:#665675;margin:12px 0}
+#editor label input:not([type=checkbox]):not([type=file]),#editor label select,#editor .folder-color-trigger{height:44px;min-height:44px;border:1px solid #dbd0e5;border-radius:10px;background-color:#fff;box-shadow:0 1px 2px #46325a04;color:#30263f;padding:10px 12px}
+#editor label select{padding-right:34px}#editor label input:focus,#editor label select:focus,#editor textarea:focus{outline:2px solid #a68acb;outline-offset:2px;border-color:#a68acb}
+#editor .semester-fields{gap:18px}#editor .grading-setup{margin:22px 0 6px;padding:18px;border:1px solid #dcd0e8;border-radius:12px;background:#f6f1fa}
+#editor .grading-setup legend{font:700 20px Georgia,serif;color:#5a4075;padding:0 9px}
+#editor .category-help{font-size:12px;line-height:1.65;color:#80718c;margin:4px 0 14px}
+#editor .grading-row{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(130px,.7fr) 62px;gap:10px;align-items:end;padding:6px 0 12px;border-bottom:1px solid #e6ddee}
+#editor .grading-row label,#editor .grading-row .folder-color-field{margin:0;font-size:12px;color:#756180;min-width:0}
+#editor .grading-row button{height:44px;min-height:44px;margin:0;padding:0 5px;font-size:12px;color:#a54e64;border:1px solid transparent;border-radius:10px;background:transparent}
+#editor .grading-row button:hover{border-color:#e7c8d1;background:#fbeff1}
+#editor .folder-color-field{font-size:12px;color:#756180}#editor .folder-color-trigger{display:grid;grid-template-columns:16px minmax(0,1fr) 7px;gap:9px;padding:0 10px;font-size:13px}
+#editor .folder-swatch{width:16px;height:16px;border-radius:5px}#editor .folder-options{border-color:#dacbe6;border-radius:10px;z-index:5;background:#fffdf9}#editor .folder-option{font-size:13px}
+#editor #add-category{margin:14px 0 8px;min-height:42px;width:100%;text-align:center;border:1px dashed #c7afd9;border-radius:10px;background:#fff9;color:#77539a;font-size:13px;font-weight:600}
+#editor #add-category:hover{background:#eee4f6}
+#editor .extra-credit-settings{margin-top:12px;align-items:end;padding-bottom:12px;border-bottom:1px solid #e6ddee;grid-template-columns:minmax(0,1fr) 78px minmax(130px,.7fr) 62px}
+#editor .extra-credit-settings>label{grid-column:span 2;margin:0;font-size:12px}#editor .extra-credit-settings>.folder-color-field{margin:0}
+#editor #setup-total{padding:11px 13px;margin:14px 0 0;border-radius:10px;background:#eee5f6;font-size:13px;font-weight:600}#editor #setup-total.setup-valid{background:#e7f1ea;color:#356a4e}#editor #setup-total.error{background:#f9e9ee;color:#a3435d}
+#editor>.primary{display:block;width:100%;min-height:46px;margin-top:16px;border-radius:10px;background:#7855ac;font-size:14px;font-weight:600;box-shadow:0 3px 8px #65478620}
+#editor>.primary:hover{background:#674595}#editor .class-delete-action{margin:14px 0 0;padding-top:10px;border-color:#e7d9df}#editor .class-delete-action button{border:1px solid #ebcdd7;border-radius:10px;background:#fcf1f4;padding:9px 13px;font-size:13px}
+#editor textarea{background:#fffdf8;border-color:#dcd0e8;border-radius:10px;font-size:14px}#editor .pdf-question{font-size:13px}#editor .pdf-question input{accent-color:#7855ac}#editor .error{font-size:13px;line-height:1.6}
+@media(max-width:600px){#editor{padding:24px 16px 18px}#editor #fields>h3{font-size:28px}#editor .grading-setup{padding:13px}#editor .grading-row{grid-template-columns:minmax(0,1fr) 80px;gap:12px}#editor .grading-row>.folder-color-field{grid-column:1}#editor .grading-row button{grid-column:2;text-align:center}#editor .extra-credit-settings{grid-template-columns:1fr 1fr;gap:12px}#editor .extra-credit-settings>label{grid-column:1}#editor .extra-credit-settings>.folder-color-field{grid-column:2}#editor .grading-setup legend{font-size:18px}}
+@media(max-width:380px){#editor:has(.grading-setup) #fields{grid-template-columns:1fr}#editor:has(.grading-setup) #fields>*{grid-column:1}#editor .semester-fields{gap:12px}}
