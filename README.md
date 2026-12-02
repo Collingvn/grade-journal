@@ -25,13 +25,3 @@ JavaScript syntax checks; Firebase configuration verified against the project co
 ## Project notes
 
 CS 215 final project, developed by Collin Gavin with AI assistance. GPA uses the app's configured grade mapping; institution-specific grading policies may differ.
-
-
-## Planning and recovery tools
-
-- Assignments can have an optional due date and Upcoming/Submitted status. Entering earned points marks an assignment Graded. Overdue is calculated from the local device date, and status does not affect grades.
-- The collapsible grade calculator estimates one new or existing ungraded assignment using the journal's existing weighted calculation. Other ungraded assignments are excluded; this is a scenario, not a prediction of all remaining coursework. It never changes stored scores.
-- Import backup validates Grade Journal JSON (up to 5 MB), asks before adding class copies, and keeps existing classes. Repeated imports create duplicates. PDF bytes and attachment references are not restored; attach PDFs again in the imported class.
-- Run `node tests/journal-tools.cjs` to check weighted projections, exam weighting, read-only projections, and backup validation. Browser preview checks covered a final-exam target and submitted assignment entry with a due date, using in-memory sample data.
-
-PDF cloud syncing still needs Firebase Storage provisioned and user-scoped Storage rules. Current PDFs remain browser-local. No account or production journal was modified during the preview checks.
