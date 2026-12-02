@@ -150,7 +150,7 @@ async function loadJournal(user){
   if(saved)window.accountJournal=decodeJournal(saved);
   const journal=window.accountJournal;
   if(typeof journal.student!=='string' || !journal.student.trim())journal.student=user.displayName?.trim() || '';
-  await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='./app.js?v=nonempty-folder-20261202';script.onload=resolve;script.onerror=reject;document.body.append(script);});
+  await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='./app.js?v=optional-extra-20261202';script.onload=resolve;script.onerror=reject;document.body.append(script);});
   el('auth-view').hidden=true;el('signup-view').hidden=true;document.querySelector('header').hidden=false;document.querySelector('main').hidden=false;status('');
  }catch(e){
   const error=el(el('signup-view').hidden?'auth-error':'signup-error');
