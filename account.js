@@ -1,5 +1,5 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile,setPersistence,browserLocalPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getDatabase,ref,onValue,runTransaction} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
 import {firebaseConfig} from './firebase-config.js';
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
@@ -12,7 +12,7 @@ async function authenticate(){
  el('auth-error').textContent='';
  if(!el('auth-form').reportValidity())return;
  for(const b of el('auth-form').querySelectorAll('button'))b.disabled=true;
- try{await signInWithEmailAndPassword(auth,el('email').value.trim(),el('password').value);}
+ try{await setPersistence(auth,el('remember-me').checked?browserLocalPersistence:browserSessionPersistence);await signInWithEmailAndPassword(auth,el('email').value.trim(),el('password').value);}
  catch(e){el('auth-error').textContent=errorMessage(e);}
  finally{for(const b of el('auth-form').querySelectorAll('button'))b.disabled=false;}
 }
@@ -23,6 +23,7 @@ let newUser;
 
 el('signup').onclick=()=>{
  el('signup-email').value=el('email').value.trim();
+ el('signup-remember-me').checked=el('remember-me').checked;
  el('auth-error').textContent='';
  el('auth-view').hidden=true;
  el('signup-view').hidden=false;
@@ -56,6 +57,7 @@ signupForm.onsubmit=async event=>{
  el('back-to-login').disabled=true;
  try{
   if(!newUser){
+   await setPersistence(auth,el('signup-remember-me').checked?browserLocalPersistence:browserSessionPersistence);
    const credential=await createUserWithEmailAndPassword(auth,email.value.trim(),password.value);
    newUser=credential.user;
    email.readOnly=true;

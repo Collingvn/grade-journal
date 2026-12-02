@@ -17,3 +17,13 @@ header{margin-left:258px;padding:16px 40px;min-height:72px;height:auto;gap:18px;
 /* Start navigation at the top after removing the sidebar masthead. */
 .journal-sidebar .sidebar-label{margin:4px 12px 18px}
 @media(max-width:760px){.journal-sidebar .sidebar-label{margin:0 0 12px}}
+
+/* Notebook-inspired sign-in and registration, with consistent controls. */
+.auth-card{position:relative;max-width:480px;margin:7vh auto;padding:38px 38px 28px;border-radius:16px;background:#fffdf8;box-shadow:0 16px 55px #27203d14;border:1px solid #ded3eb;border-top:7px solid #7960ad;overflow:hidden}
+.auth-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:#29233e}
+.auth-book{display:grid;place-items:center;width:62px;height:66px;margin-bottom:18px;border-radius:14px;background:#eee5f6}.auth-book .composition-icon{width:31px;height:42px}
+.auth-eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;color:#81669f}.auth-card h1{font-size:36px;margin:14px 0 12px;letter-spacing:-1px}.auth-card>p{color:#756b81;font-size:15px;line-height:1.6;margin-bottom:24px}.auth-card label{font-size:14px;font-weight:500;color:#4d425c;margin:18px 0}.auth-card input:not([type=checkbox]){height:46px;border:1px solid #dcd1e7;border-radius:10px;padding:10px 13px;background:white}.auth-card input:not([type=checkbox]):focus{border-color:#9375be}
+.auth-card .remember-option{display:flex;align-items:center;gap:10px;margin:4px 0 20px;font-size:14px;cursor:pointer}.auth-card .remember-option input{display:inline-block;appearance:auto;accent-color:#7855ac;width:18px;height:18px;margin:0;flex:none}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.auth-card .auth-actions button{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:0;padding:11px 13px;border:1px solid #d7c8e7;border-radius:10px;background:#f3edf8;color:#654786;font-size:14px;font-weight:600;box-shadow:none}.auth-card .auth-actions button.primary{background:#7855ac;color:white;border-color:#7855ac;box-shadow:0 3px 8px #65478620}.auth-card .auth-actions button:hover{background:#e9ddf3;transform:none}.auth-card .auth-actions button.primary:hover{background:#674595}.auth-card .auth-actions button:disabled{opacity:.6;cursor:wait}.auth-actions #reset{grid-column:1/-1}.auth-card #auth-error,.auth-card #signup-error{font-size:13px;line-height:1.6;margin:18px 0 0;min-height:20px}
+@media(max-width:540px){.auth-card{margin:24px 16px;padding:28px 24px 20px;max-width:none}.auth-card h1{font-size:32px}.auth-actions{grid-template-columns:1fr}.auth-actions #reset{grid-column:auto}}
+.auth-actions{grid-template-columns:1fr}.auth-actions #reset{grid-column:auto}
