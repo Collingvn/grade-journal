@@ -70,11 +70,8 @@ function folderColorField(color, label, id = '') {
 
 function assignmentFolders(course) {
   const names = categories(course);
-  const extraCreditEnabled = Number(course.categoryWeights?.['Extra Credit'] || 0) > 0;
-  if (openAssignmentCategory === 'Extra Credit' && !extraCreditEnabled) openAssignmentCategory = null;
   const activeIndex = openAssignmentCategory===null?-1:Math.max(0, names.indexOf(openAssignmentCategory));
   const folders = names.map((name, index) => {
-    if (name === 'Extra Credit' && !extraCreditEnabled) return '';
     const count = course.assignments.filter(item => category(item) === name).length;
     return `<button type="button" class="assignment-folder" data-folder="${index}"
       data-color="${folderColor(course, name, index)}" aria-controls="assignment-group-${index}"
