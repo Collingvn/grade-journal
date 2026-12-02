@@ -70,7 +70,7 @@ function folderColorField(color, label, id = '') {
 
 function assignmentFolders(course) {
   const names = categories(course);
-  const activeIndex = Math.max(0, names.indexOf(openAssignmentCategory));
+  const activeIndex = openAssignmentCategory===null?-1:Math.max(0, names.indexOf(openAssignmentCategory));
   const folders = names.map((name, index) => {
     const count = course.assignments.filter(item => category(item) === name).length;
     return `<button type="button" class="assignment-folder" data-folder="${index}"
@@ -80,7 +80,7 @@ function assignmentFolders(course) {
       <span>${count} ${count === 1 ? 'assignment' : 'assignments'}</span>
     </button>`;
   }).join('');
-  return `<div class="assignment-folders" role="group" aria-label="Assignment categories">${folders}</div>
+  return `<div class="assignment-folders" role="group" aria-label="Assignment categories"><button type="button" class="assignment-folder" data-folder="-1" data-color="Slate" aria-controls="${names.map((_,index)=>`assignment-group-${index}`).join(' ')}" aria-pressed="${activeIndex===-1}"><strong>All assignments</strong><span>${course.assignments.length} ${course.assignments.length===1?'assignment':'assignments'}</span></button>${folders}</div>
     ${assignmentGroups(course, activeIndex)}`;
 }
 
@@ -89,15 +89,16 @@ document.addEventListener('click', event => {
   if (!folder) return;
   const course = data.courses.find(item => item.id === active);
   if (!course) return;
-  openAssignmentCategory = categories(course)[Number(folder.dataset.folder)];
+  const selectedIndex=Number(folder.dataset.folder);
+  openAssignmentCategory = selectedIndex===-1?null:categories(course)[selectedIndex];
   for (const button of folder.parentElement.querySelectorAll('button[data-folder]')) {
     const selected = button === folder;
     button.setAttribute('aria-pressed', String(selected));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
   }
+  categories(course).forEach((_,index)=>{document.getElementById('assignment-group-'+index).hidden=selectedIndex!==-1&&index!==selectedIndex;});
 });
 
-function assignmentGroups(c,activeIndex){return categories(c).map((cat,index)=>{const items=c.assignments.filter(a=>category(a)===cat);return `<section class="assignment-group" id="assignment-group-${index}" ${index === activeIndex ? '' : 'hidden'}><div class="category-heading"><h4>${esc(cat)}</h4></div>${items.length?`<div class="table-wrap"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Attachments</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col" aria-label="Actions"></th></tr></thead><tbody>${items.map(a=>`<tr><td>${assignmentDetails(a)}</td><td>${assignmentAttachment(a)}</td><td>${a.earned===null?'Ungraded':a.earned+' / '+a.possible}</td><td>${a.earned===null?'—':(a.earned/a.possible*100).toFixed(1)+'%'}</td><td><button type="button" class="assignment-edit" data-edit="${esc(a.id)}" aria-label="Edit assignment: ${esc(a.name)}"><span class="assignment-pencil" aria-hidden="true">✎</span><span class="assignment-edit-tooltip" aria-hidden="true">Edit</span></button></td></tr>`).join('')}</tbody></table></div>`:'<p class="category-empty">No assignments yet.</p>'}</section>`}).join('')}
+function assignmentGroups(c,activeIndex){return categories(c).map((cat,index)=>{const items=c.assignments.filter(a=>category(a)===cat);return `<section class="assignment-group" id="assignment-group-${index}" ${activeIndex===-1||index === activeIndex ? '' : 'hidden'}><div class="category-heading"><h4>${esc(cat)}</h4></div>${items.length?`<div class="table-wrap"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Attachments</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col" aria-label="Actions"></th></tr></thead><tbody>${items.map(a=>`<tr><td>${assignmentDetails(a)}</td><td>${assignmentAttachment(a)}</td><td>${a.earned===null?'Ungraded':a.earned+' / '+a.possible}</td><td>${a.earned===null?'—':(a.earned/a.possible*100).toFixed(1)+'%'}</td><td><button type="button" class="assignment-edit" data-edit="${esc(a.id)}" aria-label="Edit assignment: ${esc(a.name)}"><span class="assignment-pencil" aria-hidden="true">✎</span><span class="assignment-edit-tooltip" aria-hidden="true">Edit</span></button></td></tr>`).join('')}</tbody></table></div>`:'<p class="category-empty">No assignments yet.</p>'}</section>`}).join('')}
 function save(){window.queueJournalSave();}
 window.readJournal=()=>data;
 window.replaceJournal=value=>{
