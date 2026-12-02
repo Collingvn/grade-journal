@@ -121,7 +121,7 @@ async function flush(){
    return {...journal,version:expected+1};
   },{applyLocally:false});
   if(!result.committed){blocked=true;pending=true;status('Journal changed in another tab. Export your changes, then reload.');return;}
-  version=expected+1;status(pending?'Saving…':'Saved to your account');el('retry-save').hidden=true;
+  version=expected+1;status(pending?'Saving…':'');el('retry-save').hidden=true;
  }catch(e){pending=true;status('Not saved. Check your connection and retry.');el('retry-save').hidden=false;}
  finally{running=false;}
  if(pending&&!blocked&&el('retry-save').hidden)await flush();
@@ -149,7 +149,7 @@ async function loadJournal(user){
   const journal=window.accountJournal;
   if(typeof journal.student!=='string' || !journal.student.trim())journal.student=user.displayName?.trim() || '';
   await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='./app.js?v=sidebar-space-20261201';script.onload=resolve;script.onerror=reject;document.body.append(script);});
-  el('auth-view').hidden=true;el('signup-view').hidden=true;document.querySelector('header').hidden=false;document.querySelector('main').hidden=false;status('Saved to your account');
+  el('auth-view').hidden=true;el('signup-view').hidden=true;document.querySelector('header').hidden=false;document.querySelector('main').hidden=false;status('');
  }catch(e){
   const error=el(el('signup-view').hidden?'auth-error':'signup-error');
   error.textContent='Could not load your journal. '+(e.code||'Please reload and try again.');
