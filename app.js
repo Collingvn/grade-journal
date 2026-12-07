@@ -93,7 +93,7 @@ function assignmentFolders(course) {
       <span>${count} ${count === 1 ? 'assignment' : 'assignments'}</span>
     </button>`;
   }).join('');
-  return `<div class="assignment-folders" role="group" aria-label="Assignment categories"><button type="button" class="assignment-folder" data-folder="-1" data-color="Slate" aria-controls="${names.map((_,index)=>`assignment-group-${index}`).join(' ')}" aria-pressed="${activeIndex===-1}"><strong>All assignments</strong><span>${course.assignments.length} ${course.assignments.length===1?'assignment':'assignments'}</span></button>${folders}</div>
+  return `<div class="assignment-folders" role="group" aria-label="Assignment categories"><button type="button" class="assignment-folder" data-folder="-1" data-color="Slate" aria-controls="${names.map((_,index)=>`assignment-group-${index}`).join(' ')}" aria-pressed="${activeIndex===-1}"><strong>All assignments</strong><span>${course.assignments.length} ${course.assignments.length===1?'assignment':'assignments'}</span><span class="folder-current-average" style="display:block;text-align:left">Current average: ${pct(average(course))}</span></button>${folders}</div>
     <div id="assignment-groups">${assignmentGroups(course, activeIndex)}</div>`;
 }
 
