@@ -205,7 +205,7 @@ function gradingSetup(c) {
   gradingDraft = names.map((name, index) => ({
     name, weight: c.categoryWeights[name] || 0, color: folderColor(c, name, index)
   })).filter(row => row.name !== 'Extra Credit');
-  return `<fieldset class="grading-setup"><legend>Grading setup for this class</legend>
+  return `<details class="grading-setup"><summary>Grading setup for this class</summary>
     <p class="category-help">Match your syllabus: rename categories, set their weights, or add your own. Each class has its own setup.</p>
     <div id="grading-rows">${gradingDraft.map(gradingRow).join('')}</div>
     <button type="button" class="text-btn" id="add-category">＋ Add custom category</button>
@@ -214,7 +214,7 @@ function gradingSetup(c) {
     </div>
     <label>Number of equally weighted exams<input id="setup-exams" type="number" min="1" max="100" step="1" value="${examCount(c)}"></label>
     <p class="category-help">The exam count applies to the category named Exams. Other categories use points earned ÷ points possible. Extra Credit is added on top of the regular 100%.</p>
-    <p id="setup-total" role="status"></p></fieldset>`;
+    <p id="setup-total" role="status"></p></details>`;
 }
 function readDraft() {
   return [...document.querySelectorAll('#grading-rows .grading-row')].map(row=>({name:row.querySelector('[data-setting="name"]').value.trim(),weight:Number(row.querySelector('[data-setting="weight"]').value),color:row.querySelector('[data-setting="color"]').value}));
@@ -258,7 +258,7 @@ $('#editor').onsubmit=async function(e){
   e.preventDefault();
   const existing=editing.id?data.courses.find(c=>c.id===editing.id):null;
   let settings;
-  try{settings=validateSetup(existing)}catch(error){$('#error').textContent=error.message;return}
+  try{settings=validateSetup(existing)}catch(error){document.querySelector('.grading-setup').open=true;$('#error').textContent=error.message;return}
   await originalSubmit(e);
   if(!$('#modal').open){Object.assign(data.courses.find(c=>c.id===active),settings);save();render()}
 };
@@ -384,3 +384,9 @@ window.addEventListener('resize', closePdfPreview);
 window.readLegacyPdf=key=>legacyPdfStore('get',key);
 window.cloudPdfStore=(action,key,value)=>legacyPdfStore(action,window.journalUserId+':'+key,value);
 function pdfStore(action,key,value){return window.cloudPdfStore(action,key,value);}
+
+// Reveal invalid grading fields before the browser tries to focus them.
+document.addEventListener('invalid',event=>{
+  const setup=event.target.closest('details.grading-setup');
+  if(setup)setup.open=true;
+},true);

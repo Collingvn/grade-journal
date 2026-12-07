@@ -64,3 +64,11 @@ header{margin-left:258px;padding:16px 40px;min-height:72px;height:auto;gap:18px;
 
 #journal-breadcrumb.selected-term{color:#5c3c86;font-weight:700;font-size:15px;border-left:3px solid #9674c0;padding-left:12px}
 .journal-sidebar #semester-tabs button[aria-pressed="true"]{background:#d9caf4;color:#2c2140;border-color:#d9caf4;font-weight:700;box-shadow:0 0 0 2px #b299d93b}
+
+/* Collapsible class grading setup */
+#editor details.grading-setup>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;font:700 20px Georgia,serif;color:#5a4075}
+#editor details.grading-setup>summary::-webkit-details-marker{display:none}
+#editor details.grading-setup>summary::after{content:'⌄';font:22px 'DM Sans',sans-serif;transition:transform .15s}
+#editor details.grading-setup[open]>summary::after{transform:rotate(180deg)}
+#editor details.grading-setup[open]>summary{margin-bottom:18px}
+#editor details.grading-setup>summary:focus-visible{outline:3px solid #9b9ff1;outline-offset:5px;border-radius:4px}
