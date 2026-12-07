@@ -81,7 +81,7 @@ function assignmentFolders(course) {
     </button>`;
   }).join('');
   return `<div class="assignment-folders" role="group" aria-label="Assignment categories"><button type="button" class="assignment-folder" data-folder="-1" data-color="Slate" aria-controls="${names.map((_,index)=>`assignment-group-${index}`).join(' ')}" aria-pressed="${activeIndex===-1}"><strong>All assignments</strong><span>${course.assignments.length} ${course.assignments.length===1?'assignment':'assignments'}</span></button>${folders}</div>
-    ${assignmentGroups(course, activeIndex)}`;
+    <div id="assignment-groups">${assignmentGroups(course, activeIndex)}</div>`;
 }
 
 document.addEventListener('click', event => {
@@ -95,10 +95,10 @@ document.addEventListener('click', event => {
     const selected = button === folder;
     button.setAttribute('aria-pressed', String(selected));
   }
-  categories(course).forEach((_,index)=>{document.getElementById('assignment-group-'+index).hidden=selectedIndex===-1?!course.assignments.some(a=>category(a)===categories(course)[index]):index!==selectedIndex;});
+  document.getElementById('assignment-groups').innerHTML=assignmentGroups(course,selectedIndex);
 });
 
-function assignmentGroups(c,activeIndex){return categories(c).map((cat,index)=>{const items=c.assignments.filter(a=>category(a)===cat);return `<section class="assignment-group" id="assignment-group-${index}" ${(activeIndex===-1&&items.length>0)||index === activeIndex ? '' : 'hidden'}><div class="category-heading"><h4>${esc(cat)}</h4></div>${items.length?`<div class="table-wrap"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Attachments</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col" aria-label="Actions"></th></tr></thead><tbody>${items.map(a=>`<tr><td>${assignmentDetails(a)}</td><td>${assignmentAttachment(a)}</td><td>${a.earned===null?'Ungraded':a.earned+' / '+a.possible}</td><td>${a.earned===null?'—':(a.earned/a.possible*100).toFixed(1)+'%'}</td><td><button type="button" class="assignment-edit" data-edit="${esc(a.id)}" aria-label="Edit assignment: ${esc(a.name)}"><span class="assignment-pencil" aria-hidden="true">✎</span><span class="assignment-edit-tooltip" aria-hidden="true">Edit</span></button></td></tr>`).join('')}</tbody></table></div>`:'<p class="category-empty">No assignments yet.</p>'}</section>`}).join('')}
+function assignmentGroups(c,activeIndex){return categories(c).map((cat,index)=>{const items=c.assignments.filter(a=>category(a)===cat);return `<${activeIndex===-1?'details':'section'} class="assignment-group${activeIndex===-1?' assignment-category-collapse':''}" id="assignment-group-${index}" ${(activeIndex===-1&&items.length>0)||index === activeIndex ? '' : 'hidden'}>${activeIndex===-1?`<summary>${esc(cat)}</summary>`:`<div class="category-heading"><h4>${esc(cat)}</h4></div>`}${items.length?`<div class="table-wrap"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Attachments</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col" aria-label="Actions"></th></tr></thead><tbody>${items.map(a=>`<tr><td>${assignmentDetails(a)}</td><td>${assignmentAttachment(a)}</td><td>${a.earned===null?'Ungraded':a.earned+' / '+a.possible}</td><td>${a.earned===null?'—':(a.earned/a.possible*100).toFixed(1)+'%'}</td><td><button type="button" class="assignment-edit" data-edit="${esc(a.id)}" aria-label="Edit assignment: ${esc(a.name)}"><span class="assignment-pencil" aria-hidden="true">✎</span><span class="assignment-edit-tooltip" aria-hidden="true">Edit</span></button></td></tr>`).join('')}</tbody></table></div>`:'<p class="category-empty">No assignments yet.</p>'}</${activeIndex===-1?'details':'section'}>`}).join('')}
 function save(){window.queueJournalSave();}
 window.readJournal=()=>data;
 window.replaceJournal=value=>{
@@ -205,7 +205,7 @@ function gradingSetup(c) {
   gradingDraft = names.map((name, index) => ({
     name, weight: c.categoryWeights[name] || 0, color: folderColor(c, name, index)
   })).filter(row => row.name !== 'Extra Credit');
-  return `<details class="grading-setup"><summary>Grading setup for this class</summary>
+  return `<fieldset class="grading-setup"><legend>Grading setup for this class</legend>
     <p class="category-help">Match your syllabus: rename categories, set their weights, or add your own. Each class has its own setup.</p>
     <div id="grading-rows">${gradingDraft.map(gradingRow).join('')}</div>
     <button type="button" class="text-btn" id="add-category">＋ Add custom category</button>
@@ -214,7 +214,7 @@ function gradingSetup(c) {
     </div>
     <label>Number of equally weighted exams<input id="setup-exams" type="number" min="1" max="100" step="1" value="${examCount(c)}"></label>
     <p class="category-help">The exam count applies to the category named Exams. Other categories use points earned ÷ points possible. Extra Credit is added on top of the regular 100%.</p>
-    <p id="setup-total" role="status"></p></details>`;
+    <p id="setup-total" role="status"></p></fieldset>`;
 }
 function readDraft() {
   return [...document.querySelectorAll('#grading-rows .grading-row')].map(row=>({name:row.querySelector('[data-setting="name"]').value.trim(),weight:Number(row.querySelector('[data-setting="weight"]').value),color:row.querySelector('[data-setting="color"]').value}));
@@ -258,7 +258,7 @@ $('#editor').onsubmit=async function(e){
   e.preventDefault();
   const existing=editing.id?data.courses.find(c=>c.id===editing.id):null;
   let settings;
-  try{settings=validateSetup(existing)}catch(error){document.querySelector('.grading-setup').open=true;$('#error').textContent=error.message;return}
+  try{settings=validateSetup(existing)}catch(error){$('#error').textContent=error.message;return}
   await originalSubmit(e);
   if(!$('#modal').open){Object.assign(data.courses.find(c=>c.id===active),settings);save();render()}
 };
@@ -385,8 +385,3 @@ window.readLegacyPdf=key=>legacyPdfStore('get',key);
 window.cloudPdfStore=(action,key,value)=>legacyPdfStore(action,window.journalUserId+':'+key,value);
 function pdfStore(action,key,value){return window.cloudPdfStore(action,key,value);}
 
-// Reveal invalid grading fields before the browser tries to focus them.
-document.addEventListener('invalid',event=>{
-  const setup=event.target.closest('details.grading-setup');
-  if(setup)setup.open=true;
-},true);
