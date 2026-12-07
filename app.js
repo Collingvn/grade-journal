@@ -44,6 +44,19 @@ function assignmentDetails(a) {
 const folderPalette = ['Sand', 'Blue', 'Mint', 'Rose', 'Lavender', 'Peach', 'Teal', 'Slate'];
 let openAssignmentCategory = null;
 
+const assignmentDisclosureKey='composition-category-disclosures:'+window.journalUserId;
+let assignmentDisclosureState={};
+try{assignmentDisclosureState=JSON.parse(localStorage.getItem(assignmentDisclosureKey)||'{}')||{}}catch{}
+function assignmentDisclosureId(courseId,name){return JSON.stringify([courseId,name])}
+function assignmentCategoryOpen(courseId,name){return assignmentDisclosureState[assignmentDisclosureId(courseId,name)]===true}
+document.addEventListener('toggle',event=>{
+  const section=event.target;
+  if(!section.matches?.('details.assignment-category-collapse')||!section.isConnected)return;
+  assignmentDisclosureState[assignmentDisclosureId(section.dataset.course,section.dataset.category)]=section.open;
+  try{localStorage.setItem(assignmentDisclosureKey,JSON.stringify(assignmentDisclosureState))}catch{}
+},true);
+
+
 function folderColor(course, name, index) {
   const savedColor = Object.hasOwn(course.folderColors || {}, name) && course.folderColors[name];
   return folderPalette.includes(savedColor) ? savedColor : folderPalette[index % 5];
@@ -98,7 +111,7 @@ document.addEventListener('click', event => {
   document.getElementById('assignment-groups').innerHTML=assignmentGroups(course,selectedIndex);
 });
 
-function assignmentGroups(c,activeIndex){return categories(c).map((cat,index)=>{const items=c.assignments.filter(a=>category(a)===cat);return `<${activeIndex===-1?'details':'section'} class="assignment-group${activeIndex===-1?' assignment-category-collapse':''}" id="assignment-group-${index}" ${(activeIndex===-1&&items.length>0)||index === activeIndex ? '' : 'hidden'}>${activeIndex===-1?`<summary>${esc(cat)}</summary>`:`<div class="category-heading"><h4>${esc(cat)}</h4></div>`}${items.length?`<div class="table-wrap"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Attachments</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col" aria-label="Actions"></th></tr></thead><tbody>${items.map(a=>`<tr><td>${assignmentDetails(a)}</td><td>${assignmentAttachment(a)}</td><td>${a.earned===null?'Ungraded':a.earned+' / '+a.possible}</td><td>${a.earned===null?'—':(a.earned/a.possible*100).toFixed(1)+'%'}</td><td><button type="button" class="assignment-edit" data-edit="${esc(a.id)}" aria-label="Edit assignment: ${esc(a.name)}"><span class="assignment-pencil" aria-hidden="true">✎</span><span class="assignment-edit-tooltip" aria-hidden="true">Edit</span></button></td></tr>`).join('')}</tbody></table></div>`:'<p class="category-empty">No assignments yet.</p>'}</${activeIndex===-1?'details':'section'}>`}).join('')}
+function assignmentGroups(c,activeIndex){return categories(c).map((cat,index)=>{const items=c.assignments.filter(a=>category(a)===cat);return `<${activeIndex===-1?'details':'section'} class="assignment-group${activeIndex===-1?' assignment-category-collapse':''}" id="assignment-group-${index}" ${activeIndex===-1?`data-course="${esc(c.id)}" data-category="${esc(cat)}" ${assignmentCategoryOpen(c.id,cat)?'open':''}`:''} ${(activeIndex===-1&&items.length>0)||index === activeIndex ? '' : 'hidden'}>${activeIndex===-1?`<summary>${esc(cat)}</summary>`:`<div class="category-heading"><h4>${esc(cat)}</h4></div>`}${items.length?`<div class="table-wrap"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Attachments</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col" aria-label="Actions"></th></tr></thead><tbody>${items.map(a=>`<tr><td>${assignmentDetails(a)}</td><td>${assignmentAttachment(a)}</td><td>${a.earned===null?'Ungraded':a.earned+' / '+a.possible}</td><td>${a.earned===null?'—':(a.earned/a.possible*100).toFixed(1)+'%'}</td><td><button type="button" class="assignment-edit" data-edit="${esc(a.id)}" aria-label="Edit assignment: ${esc(a.name)}"><span class="assignment-pencil" aria-hidden="true">✎</span><span class="assignment-edit-tooltip" aria-hidden="true">Edit</span></button></td></tr>`).join('')}</tbody></table></div>`:'<p class="category-empty">No assignments yet.</p>'}</${activeIndex===-1?'details':'section'}>`}).join('')}
 function save(){window.queueJournalSave();}
 window.readJournal=()=>data;
 window.replaceJournal=value=>{
